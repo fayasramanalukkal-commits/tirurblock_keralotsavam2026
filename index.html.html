@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>തിരൂർ ബ്ലോക്ക് പഞ്ചായത്ത് - കേരളോത്സവം 2026 | ലൈവ് പ്രോഗ്രാം ഷെഡ്യൂൾ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Malayalam & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Malayalam"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+            background-color: #f4f7f6;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-live {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+        .animate-live-dot {
+            animation: pulse-live 1.4s infinite ease-in-out;
+        }
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            header {
+                background: #064e3b !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                position: static !important;
+            }
+            .schedule-card {
+                break-inside: avoid;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                margin-bottom: 8px !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0 no-print">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium border border-amber-500/40">
+            <i class="fa-solid fa-circle-check text-amber-400 text-base"></i>
+            <span id="toast-message">വിവരങ്ങൾ അപ്ഡേറ്റ് ചെയ്തു</span>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-teal-950 via-emerald-900 to-teal-900 text-white shadow-xl border-b-4 border-amber-400">
+        <div class="max-w-6xl mx-auto px-4 py-5 sm:py-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wider shadow-md border border-red-400/50">
+                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                        LIVE SCHEDULE
+                    </span>
+                    <span class="text-xs font-semibold text-amber-200 bg-white/10 backdrop-blur-xs px-3 py-1 rounded-full border border-amber-300/25">
+                        <i class="fa-regular fa-calendar-check mr-1"></i> 29/11/2026 ഞായർ
+                    </span>
+                    <span id="sync-badge" class="text-xs font-semibold text-emerald-200 bg-black/25 px-3 py-1 rounded-full border border-white/15">
+                        <i class="fa-solid fa-rotate mr-1"></i> <span id="sync-status-text">Google Sheet Sync തയ്യാറാകുന്നു...</span>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2 bg-black/25 backdrop-blur-xs px-3.5 py-1.5 rounded-xl border border-white/10 text-xs sm:text-sm">
+                    <i class="fa-regular fa-clock text-amber-400"></i>
+                    <span id="live-clock" class="font-bold tabular-nums text-amber-100">--:--:--</span>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                    തിരൂർ ബ്ലോക്ക് പഞ്ചായത്ത് - കേരളോത്സവം 2026
+                </h1>
+                <p class="text-base sm:text-lg font-bold text-amber-300 flex items-center gap-2">
+                    <i class="fa-solid fa-masks-theater"></i>
+                    <span>ആർട്സ് പ്രോഗ്രാം ഷെഡ്യൂൾ - 29/11/2026 ഞായർ</span>
+                </p>
+                <p class="text-xs sm:text-sm text-emerald-100/90 max-w-3xl pt-0.5">
+                    മത്സരങ്ങൾ സമയബന്ധിതമായി പൂർത്തീകരിക്കേണ്ടതിനാൽ എല്ലാ മത്സരാർത്ഥികളും താഴെ പറയുന്ന ഷെഡ്യൂൾ പ്രകാരം അതത് വേദികളിൽ കൃത്യസമയത്ത് എത്തിച്ചേരേണ്ടതാണ്.
+                </p>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-white/15">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <span class="text-xs font-bold text-amber-300 mr-1 flex items-center gap-1">
+                        <i class="fa-solid fa-landmark"></i> പങ്കെടുക്കുന്ന ഗ്രാമപഞ്ചായത്തുകൾ:
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/15">മംഗലം</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/15">തിരുന്നാവായ</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/15">തൃപ്രങ്ങോട്</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/15">പുറത്തൂർ</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/15">തലക്കാട്</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/15">വെട്ടം</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
+
+        <!-- Google Sheet CSV Link Setup Banner -->
+        <section id="csv-setup-banner" class="bg-amber-50 border border-amber-300 rounded-2xl p-4 shadow-xs no-print space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 text-amber-900 font-extrabold text-xs sm:text-sm">
+                        <i class="fa-solid fa-table text-emerald-700 text-base"></i>
+                        <span>Google Sheet Live Sync ക്രമീകരണം</span>
+                    </div>
+                    <p class="text-xs text-amber-900/85">
+                        നിങ്ങളുടെ Google Sheet-ന്റെ <strong>Publish to web → CSV</strong> ലിങ്ക് ഇവിടെ നൽകുകയോ കോഡിലെ <code class="bg-amber-100 px-1.5 py-0.5 rounded">DEFAULT_CSV_URL</code> എന്ന ഭാഗത്ത് പേസ്റ്റ് ചെയ്യുകയോ ചെയ്താൽ, ഷീറ്റിൽ മാറ്റുന്ന സ്റ്റാറ്റസ് എല്ലാവർക്കും ലൈവ് ആയി കാണാം.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="syncFromGoogleSheet(true)" class="bg-teal-900 hover:bg-teal-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-sync"></i>
+                        <span>ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+                <input type="url" id="csv-url-input" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" class="flex-1 px-3.5 py-2 bg-white border border-amber-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <button onclick="saveCustomCsvUrl()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition cursor-pointer shrink-0">
+                    CSV ലിങ്ക് സേവ് ചെയ്യുക
+                </button>
+            </div>
+        </section>
+
+        <!-- Summary Counters Bar -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/90 flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500">ആകെ മത്സര ഇനങ്ങൾ</p>
+                    <p id="count-total" class="text-2xl sm:text-3xl font-extrabold text-teal-900 mt-0.5">34</p>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-lg border border-teal-100">
+                    <i class="fa-solid fa-list-ol"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-xs border-2 border-red-200 bg-gradient-to-br from-white to-red-50/40 flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-bold text-red-700">ഇപ്പോൾ നടക്കുന്നത്</p>
+                    <p id="count-live" class="text-2xl sm:text-3xl font-extrabold text-red-600 mt-0.5">0</p>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg relative">
+                    <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-red-600 animate-live-dot"></span>
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/90 flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500">വരാനിരിക്കുന്നത്</p>
+                    <p id="count-upcoming" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-0.5">34</p>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg border border-amber-100">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/90 flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500">പൂർത്തിയായത്</p>
+                    <p id="count-completed" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-0.5">0</p>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg border border-emerald-100">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Bar -->
+        <section class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-xs border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
+                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                </span>
+                <span>Google Sheet-ൽ മാറ്റുന്ന സ്റ്റാറ്റസ് ഓട്ടോമാറ്റിക്കായി (ഓരോ 15 സെക്കൻഡിലും) ഈ പേജിൽ അപ്ഡേറ്റ് ആകും.</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="copyWhatsAppSchedule()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp ഷെയർ / കോപ്പി</span>
+                </button>
+                <button onclick="window.print()" class="bg-teal-900 hover:bg-teal-800 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Print / PDF</span>
+                </button>
+                <button onclick="toggleSetupBanner()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-link"></i>
+                    <span>CSV ലിങ്ക്</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Venue Tabs, Status Filters & Search Bar -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/90 space-y-4 no-print">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button data-venue="എല്ലാ വേദികളും" onclick="setVenueFilter('എല്ലാ വേദികളും')" class="venue-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-teal-900 text-white shadow-xs flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>എല്ലാ വേദികളും (34)</span>
+                </button>
+                <button data-venue="വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം" onclick="setVenueFilter('വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം')" class="venue-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-building-columns text-teal-700"></i>
+                    <span>വേദി 1 - ഓഡിറ്റോറിയം (16)</span>
+                </button>
+                <button data-venue="വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ" onclick="setVenueFilter('വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ')" class="venue-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-microphone-lines text-amber-600"></i>
+                    <span>വേദി 2 - കോൺഫറൻസ് ഹാൾ (18)</span>
+                </button>
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-bold text-slate-500 mr-1">നിലവിലെ സ്ഥിതി:</span>
+                    <button data-status="എല്ലാം" onclick="setStatusFilter('എല്ലാം')" class="status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-slate-800 text-white cursor-pointer">
+                        എല്ലാം
+                    </button>
+                    <button data-status="ഇപ്പോൾ നടക്കുന്നു" onclick="setStatusFilter('ഇപ്പോൾ നടക്കുന്നു')" class="status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 flex items-center gap-1.5 cursor-pointer">
+                        <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                        ഇപ്പോൾ നടക്കുന്നു (Live)
+                    </button>
+                    <button data-status="വരാനിരിക്കുന്നത്" onclick="setStatusFilter('വരാനിരിക്കുന്നത്')" class="status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer">
+                        വരാനിരിക്കുന്നത്
+                    </button>
+                    <button data-status="പൂർത്തിയായി" onclick="setStatusFilter('പൂർത്തിയായി')" class="status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer">
+                        പൂർത്തിയായി
+                    </button>
+                </div>
+
+                <div class="relative w-full lg:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" oninput="renderSchedule()" placeholder="മത്സര ഇനം തിരയുക (ഉദാ: ഒപ്പന, മാപ്പിളപ്പാട്ട്, Oppana)..." class="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white transition">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                        <i class="fa-solid fa-circle-xmark text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Items List Container -->
+        <section id="schedule-container" class="space-y-6"></section>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-xs">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-2xl mb-3">
+                <i class="fa-regular fa-calendar-xmark"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">തിരഞ്ഞെടുത്ത വിഭാഗത്തിൽ മത്സര ഇനങ്ങൾ കണ്ടെത്തിയില്ല</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">തിരയുന്ന വാക്ക് മാറ്റുകയോ എല്ലാ ഫിൽട്ടറുകളും നീക്കം ചെയ്യുകയോ ചെയ്യുക.</p>
+            <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 bg-teal-900 text-white rounded-xl text-xs sm:text-sm font-semibold hover:bg-teal-800 transition cursor-pointer">
+                എല്ലാ മത്സരങ്ങളും കാണിക്കുക
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Official Footer -->
+    <footer class="bg-teal-950 text-emerald-100 border-t-4 border-amber-400 mt-12">
+        <div class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 text-amber-300 font-bold text-sm sm:text-base">
+                        <i class="fa-solid fa-building-flag"></i>
+                        <span>തിരൂർ ബ്ലോക്ക് പഞ്ചായത്ത് — കേരളോത്സവം 2026</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-emerald-100/90">
+                        തിരൂർ ബ്ലോക്ക് പഞ്ചായത്ത്, പിൻ: 676105, ഫോൺ: <a href="tel:04942422696" class="underline hover:text-amber-300">0494-2422696</a>, ഇമെയിൽ: <a href="mailto:bdotirmlpker@gmail.com" class="underline hover:text-amber-300">bdotirmlpker@gmail.com</a>
+                    </p>
+                </div>
+
+                <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-amber-100 shrink-0">
+                    <div class="font-semibold">ഔദ്യോഗിക ഉത്തരവ് നമ്പർ: <span class="text-white font-bold">9327227-2026</span></div>
+                    <div class="text-emerald-200/80 mt-0.5">തീയതി: 27-11-2026 | സെക്രട്ടറി, തിരൂർ ബ്ലോക്ക് പഞ്ചായത്ത്</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+    <script>
+        // =========================================================================
+        // ഇവിടെ നിങ്ങളുടെ Google Sheet CSV ലിങ്ക് (Publish to web -> .csv) ചേർക്കുക:
+        // ഉദാ: "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/pub?gid=0&single=true&output=csv"
+        // =========================================================================
+        const DEFAULT_CSV_URL = "";
+
+        const CSV_STORAGE_KEY = 'tirur_bp_keralotsavam_2026_csv_url_v1';
+        let currentCsvUrl = DEFAULT_CSV_URL;
+
+        let eventsData = [
+            // വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം (16 items)
+            { id: 'v1-1', sl: 1, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'കേരള നടനം', keywords: 'kerala nadanam', time: '9:00 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-2', sl: 2, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'മോഹിനിയാട്ടം', keywords: 'mohiniyattam', time: '9:30 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-3', sl: 3, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'തിരുവാതിര', keywords: 'thiruvathira', time: '10:00 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-4', sl: 4, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'മിമിക്രി', keywords: 'mimicry', time: '10:30 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-5', sl: 5, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'മോണോ ആക്ട്', keywords: 'mono act monoact', time: '11:00 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-6', sl: 6, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'ഭരതനാട്യം', keywords: 'bharatanatyam', time: '11:45 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-7', sl: 7, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'ഓട്ടംതുള്ളൽ', keywords: 'ottamthullal', time: '12:30 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-8', sl: 8, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'കുച്ചിപ്പുടി', keywords: 'kuchipudi', time: '1:00 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-9', sl: 9, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'നാടോടി നൃത്തം (ഗ്രൂപ്പ് - NC)', keywords: 'nadodi nritham folk dance group', time: '1:30 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-10', sl: 10, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'നാടോടി നൃത്തം (സിംഗിൾ)', keywords: 'nadodi nritham folk dance single', time: '1:45 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-11', sl: 11, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'നാടോടിപാട്ട് (ഗ്രൂപ്പ് - NC)', keywords: 'nadodipattu folk song group', time: '2:45 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-12', sl: 12, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'ഒപ്പന', keywords: 'oppana', time: '3:00 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-13', sl: 13, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'വട്ടപാട്ട്', keywords: 'vattappattu vattapattu', time: '3:15 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-14', sl: 14, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'ദഫ് മുട്ട്', keywords: 'duff muttu daffmuttu', time: '3:45 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-15', sl: 15, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'കോൽക്കളി', keywords: 'kolkali', time: '4:30 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v1-16', sl: 16, venue: 'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം', venueShort: 'വേദി 1 - ഓഡിറ്റോറിയം', title: 'നാടകം', keywords: 'nadakam drama', time: '5:00 PM', status: 'വരാനിരിക്കുന്നത്' },
+
+            // വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ (18 items)
+            { id: 'v2-1', sl: 1, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'കവിതാലാപനം', keywords: 'kavithalapanam poem recitation', time: '9:00 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-2', sl: 2, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'മാപ്പിളപ്പാട്ട്', keywords: 'mappilappattu mappilapattu', time: '9:30 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-3', sl: 3, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'ലളിത ഗാനം (വുമൺ)', keywords: 'lalitha ganam light music women female', time: '10:00 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-4', sl: 4, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'ലളിത ഗാനം (മെൻ)', keywords: 'lalitha ganam light music men male', time: '10:30 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-5', sl: 5, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'കർണ്ണാടക സംഗീതം', keywords: 'carnatic music karnataka sangeetham', time: '11:00 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-6', sl: 6, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'നാടോടി പാട്ട് (സിംഗിൾ)', keywords: 'nadodi pattu folk song single', time: '11:30 AM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-7', sl: 7, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'വള്ളംകളി പാട്ട്', keywords: 'vallamkali pattu boat song', time: '12:00 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-8', sl: 8, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'ഗ്രൂപ്പ് സോങ്', keywords: 'group song', time: '12:15 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-9', sl: 9, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'ദേശഭക്തി ഗാനം', keywords: 'deshabhakthi ganam patriotic song', time: '1:00 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-10', sl: 10, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'പ്രസംഗം', keywords: 'prasangam speech elocution', time: '1:30 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-11', sl: 11, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'കഥാപ്രസംഗം', keywords: 'kathaprasangam', time: '2:15 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-12', sl: 12, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'ചെണ്ട മേളം', keywords: 'chenda melam', time: '2:45 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-13', sl: 13, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'ചെണ്ട', keywords: 'chenda', time: '3:00 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-14', sl: 14, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'തബല', keywords: 'tabla', time: '3:30 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-15', sl: 15, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'വയലിൻ (Western)', keywords: 'violin western', time: '4:00 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-16', sl: 16, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'വയലിൻ (Eastern)', keywords: 'violin eastern', time: '4:15 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-17', sl: 17, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'ഗിറ്റാർ', keywords: 'guitar', time: '4:30 PM', status: 'വരാനിരിക്കുന്നത്' },
+            { id: 'v2-18', sl: 18, venue: 'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ', venueShort: 'വേദി 2 - കോൺഫറൻസ് ഹാൾ', title: 'ഹാർമോണിയം', keywords: 'harmonium', time: '4:45 PM', status: 'വരാനിരിക്കുന്നത്' }
+        ];
+
+        let selectedVenue = 'എല്ലാ വേദികളും';
+        let selectedStatus = 'എല്ലാം';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedUrl = localStorage.getItem(CSV_STORAGE_KEY);
+            currentCsvUrl = (savedUrl && savedUrl.trim()) ? savedUrl.trim() : DEFAULT_CSV_URL.trim();
+            document.getElementById('csv-url-input').value = currentCsvUrl;
+
+            updateClock();
+            setInterval(updateClock, 1000);
+            renderSchedule();
+
+            if (currentCsvUrl) {
+                syncFromGoogleSheet(false);
+                setInterval(() => syncFromGoogleSheet(false), 15000);
+            } else {
+                document.getElementById('sync-status-text').textContent = 'CSV ലിങ്ക് ചേർക്കുക';
+            }
+        });
+
+        function toggleSetupBanner() {
+            const banner = document.getElementById('csv-setup-banner');
+            banner.classList.toggle('hidden');
+        }
+
+        function saveCustomCsvUrl() {
+            const inputVal = document.getElementById('csv-url-input').value.trim();
+            currentCsvUrl = inputVal;
+            localStorage.setItem(CSV_STORAGE_KEY, currentCsvUrl);
+            if (!currentCsvUrl) {
+                document.getElementById('sync-status-text').textContent = 'CSV ലിങ്ക് ചേർക്കുക';
+                showToast('CSV ലിങ്ക് നീക്കം ചെയ്തു');
+                return;
+            }
+            syncFromGoogleSheet(true);
+        }
+
+        function parseCSV(csvText) {
+            const rows = [];
+            let row = [];
+            let cell = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < csvText.length; i++) {
+                const ch = csvText[i];
+                const next = csvText[i + 1];
+
+                if (ch === '"') {
+                    if (inQuotes && next === '"') {
+                        cell += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (ch === ',' && !inQuotes) {
+                    row.push(cell.trim());
+                    cell = '';
+                } else if ((ch === '
+' || ch === '') && !inQuotes) {
+                    if (ch === '' && next === '
+') i++;
+                    row.push(cell.trim());
+                    if (row.some(c => c !== '')) rows.push(row);
+                    row = [];
+                    cell = '';
+                } else {
+                    cell += ch;
+                }
+            }
+            if (cell !== '' || row.length > 0) {
+                row.push(cell.trim());
+                if (row.some(c => c !== '')) rows.push(row);
+            }
+            return rows;
+        }
+
+        function normalizeStatus(rawStatus) {
+            const s = (rawStatus || '').toLowerCase();
+            if (s.includes('live') || s.includes('നടക്കു')) return 'ഇപ്പോൾ നടക്കുന്നു';
+            if (s.includes('complete') || s.includes('done') || s.includes('പൂർത്തി')) return 'പൂർത്തിയായി';
+            return 'വരാനിരിക്കുന്നത്';
+        }
+
+        async function syncFromGoogleSheet(showNotification) {
+            if (!currentCsvUrl) {
+                if (showNotification) showToast('ആദ്യം Google Sheet CSV ലിങ്ക് നൽകുക');
+                return;
+            }
+
+            const syncText = document.getElementById('sync-status-text');
+            syncText.textContent = 'അപ്ഡേറ്റ് ചെയ്യുന്നു...';
+
+            try {
+                const sep = currentCsvUrl.includes('?') ? '&' : '?';
+                const fetchUrl = `${currentCsvUrl}${sep}_t=${Date.now()}`;
+                const res = await fetch(fetchUrl, { cache: 'no-store' });
+                if (!res.ok) throw new Error('Network response was not ok');
+                const csvText = await res.text();
+                const rows = parseCSV(csvText);
+
+                if (rows.length > 1) {
+                    const dataRows = rows.slice(1);
+                    let updatedCount = 0;
+
+                    dataRows.forEach(cols => {
+                        const slVal = parseInt(cols[0], 10);
+                        const venueVal = (cols[1] || '').toLowerCase();
+                        const titleVal = (cols[2] || '').trim();
+                        const statusVal = normalizeStatus(cols[4]);
+
+                        if (!titleVal) return;
+
+                        const matched = eventsData.find(ev => {
+                            const sameTitle = ev.title.toLowerCase() === titleVal.toLowerCase();
+                            const sameVenueAndSl = !isNaN(slVal) && ev.sl === slVal &&
+                                ((venueVal.includes('1') || venueVal.includes('ഓഡിറ്റോറിയം')) && ev.venue.includes('വേദി 1') ||
+                                 (venueVal.includes('2') || venueVal.includes('കോൺഫറൻസ്')) && ev.venue.includes('വേദി 2'));
+                            return sameTitle || sameVenueAndSl;
+                        });
+
+                        if (matched) {
+                            matched.status = statusVal;
+                            updatedCount++;
+                        }
+                    });
+
+                    if (updatedCount > 0) {
+                        renderSchedule();
+                    }
+                }
+
+                const nowStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+                syncText.textContent = `Live Sync: ${nowStr}`;
+                if (showNotification) showToast('Google Sheet-ൽ നിന്നും ഏറ്റവും പുതിയ സ്റ്റാറ്റസ് അപ്ഡേറ്റ് ചെയ്തു');
+            } catch (err) {
+                syncText.textContent = 'Sync കാത്തിരിക്കുന്നു';
+                if (showNotification) showToast('CSV ലിങ്ക് വായിക്കാൻ കഴിഞ്ഞില്ല — Publish to web (.csv) ലിങ്ക് ശരിയാണോ എന്ന് പരിശോധിക്കുക');
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('live-clock').textContent = timeStr;
+        }
+
+        function setVenueFilter(venue) {
+            selectedVenue = venue;
+            document.querySelectorAll('.venue-tab').forEach(btn => {
+                if (btn.dataset.venue === venue) {
+                    btn.className = 'venue-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-teal-900 text-white shadow-xs flex items-center gap-2 cursor-pointer';
+                } else {
+                    btn.className = 'venue-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 cursor-pointer';
+                }
+            });
+            renderSchedule();
+        }
+
+        function setStatusFilter(status) {
+            selectedStatus = status;
+            document.querySelectorAll('.status-filter').forEach(pill => {
+                const s = pill.dataset.status;
+                const isActive = s === status;
+                if (s === 'എല്ലാം') {
+                    pill.className = isActive
+                        ? 'status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-slate-800 text-white shadow-xs cursor-pointer'
+                        : 'status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+                } else if (s === 'ഇപ്പോൾ നടക്കുന്നു') {
+                    pill.className = isActive
+                        ? 'status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-red-600 text-white shadow-xs flex items-center gap-1.5 cursor-pointer'
+                        : 'status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 flex items-center gap-1.5 cursor-pointer';
+                } else if (s === 'വരാനിരിക്കുന്നത്') {
+                    pill.className = isActive
+                        ? 'status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-amber-500 text-white shadow-xs cursor-pointer'
+                        : 'status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer';
+                } else if (s === 'പൂർത്തിയായി') {
+                    pill.className = isActive
+                        ? 'status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-emerald-700 text-white shadow-xs cursor-pointer'
+                        : 'status-filter px-3 py-1.5 rounded-full text-xs font-bold transition bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer';
+                }
+            });
+            renderSchedule();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            renderSchedule();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('search-input').value = '';
+            setVenueFilter('എല്ലാ വേദികളും');
+            setStatusFilter('എല്ലാം');
+        }
+
+        function updateCounters() {
+            let liveCount = 0;
+            let upcomingCount = 0;
+            let completedCount = 0;
+
+            eventsData.forEach(ev => {
+                if (ev.status === 'ഇപ്പോൾ നടക്കുന്നു') liveCount++;
+                else if (ev.status === 'പൂർത്തിയായി') completedCount++;
+                else upcomingCount++;
+            });
+
+            document.getElementById('count-total').textContent = eventsData.length;
+            document.getElementById('count-live').textContent = liveCount;
+            document.getElementById('count-upcoming').textContent = upcomingCount;
+            document.getElementById('count-completed').textContent = completedCount;
+        }
+
+        function renderSchedule() {
+            updateCounters();
+
+            const searchInput = document.getElementById('search-input');
+            const query = searchInput.value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (query.length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+
+            const filtered = eventsData.filter(ev => {
+                const matchVenue = selectedVenue === 'എല്ലാ വേദികളും' || ev.venue === selectedVenue;
+                const matchStatus = selectedStatus === 'എല്ലാം' || ev.status === selectedStatus;
+                const matchSearch = !query ||
+                    ev.title.toLowerCase().includes(query) ||
+                    ev.keywords.toLowerCase().includes(query) ||
+                    ev.time.toLowerCase().includes(query) ||
+                    String(ev.sl) === query;
+                return matchVenue && matchStatus && matchSearch;
+            });
+
+            const container = document.getElementById('schedule-container');
+            const emptyState = document.getElementById('empty-state');
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            const venues = [
+                'വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം',
+                'വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ'
+            ];
+
+            let html = '';
+
+            venues.forEach(venueName => {
+                const venueItems = filtered.filter(ev => ev.venue === venueName);
+                if (venueItems.length === 0) return;
+
+                const isVenue1 = venueName.includes('വേദി 1');
+                const headerBg = isVenue1
+                    ? 'bg-gradient-to-r from-teal-900 to-emerald-800 border-amber-400'
+                    : 'bg-gradient-to-r from-slate-800 to-teal-900 border-amber-400';
+
+                html += `
+                <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
+                    <div class="${headerBg} text-white px-4 sm:px-6 py-3.5 border-l-4 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center text-sm font-bold border border-amber-300/30">
+                                <i class="fa-solid ${isVenue1 ? 'fa-building-columns' : 'fa-microphone-lines'}"></i>
+                            </span>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-extrabold tracking-tight">${venueName}</h2>
+                                <p class="text-[11px] sm:text-xs text-emerald-100/85">29/11/2026 ഞായർ • രാവിലെ 9:00 മുതൽ</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-amber-200">
+                            ${venueItems.length} ഇനങ്ങൾ
+                        </span>
+                    </div>
+
+                    <div class="divide-y divide-slate-100">
+                        ${venueItems.map(item => renderEventRow(item)).join('')}
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderEventRow(item) {
+            const isLive = item.status === 'ഇപ്പോൾ നടക്കുന്നു';
+            const isCompleted = item.status === 'പൂർത്തിയായി';
+
+            let rowBg = 'hover:bg-slate-50/90';
+            if (isLive) rowBg = 'bg-red-50/60 border-l-4 border-red-600';
+            else if (isCompleted) rowBg = 'bg-emerald-50/25 opacity-90';
+
+            let badgeHTML = '';
+            if (isLive) {
+                badgeHTML = `
+                    <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-red-600 text-white shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                        <span>ഇപ്പോൾ നടക്കുന്നു (LIVE)</span>
+                    </span>`;
+            } else if (isCompleted) {
+                badgeHTML = `
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                        <span>പൂർത്തിയായി</span>
+                    </span>`;
+            } else {
+                badgeHTML = `
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                        <i class="fa-regular fa-clock text-amber-600"></i>
+                        <span>വരാനിരിക്കുന്നത്</span>
+                    </span>`;
+            }
+
+            return `
+            <div class="schedule-card px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${rowBg}">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <span class="w-8 h-8 rounded-xl ${isLive ? 'bg-red-600 text-white' : 'bg-teal-50 text-teal-900 border border-teal-200/70'} font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                        ${item.sl}
+                    </span>
+
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold ${isCompleted ? 'text-slate-600' : 'text-slate-900'} leading-snug">
+                            ${item.title}
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-2 mt-1">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-100">
+                                <i class="fa-regular fa-clock text-teal-600"></i>
+                                ${item.time}
+                            </span>
+                            <span class="text-[11px] text-slate-400 hidden md:inline">• ${item.venueShort}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end sm:justify-normal pl-11 sm:pl-0">
+                    ${badgeHTML}
+                </div>
+            </div>`;
+        }
+
+        function copyWhatsAppSchedule() {
+            let text = `*🎭 തിരൂർ ബ്ലോക്ക് പഞ്ചായത്ത് - കേരളോത്സവം 2026*\n`;
+            text += `*📅 ആർട്സ് പ്രോഗ്രാം ലൈവ് ഷെഡ്യൂൾ (29/11/2026 ഞായർ)*\n`;
+            text += `പഞ്ചായത്തുകൾ: മംഗലം, തിരുന്നാവായ, തൃപ്രങ്ങോട്, പുറത്തൂർ, തലക്കാട്, വെട്ടം\n\n`;
+
+            const v1 = eventsData.filter(e => e.venue.includes('വേദി 1'));
+            const v2 = eventsData.filter(e => e.venue.includes('വേദി 2'));
+
+            text += `*🏛️ വേദി 1 - ബ്ലോക്ക് പഞ്ചായത്ത് ഓഡിറ്റോറിയം*\n`;
+            v1.forEach(ev => {
+                const badge = ev.status === 'ഇപ്പോൾ നടക്കുന്നു' ? ' 🔴 [LIVE]' : (ev.status === 'പൂർത്തിയായി' ? ' ✅' : '');
+                text += `${ev.sl}. ${ev.title} — *${ev.time}*${badge}\n`;
+            });
+
+            text += `\n*🎙️ വേദി 2 - ബ്ലോക്ക് കോൺഫറൻസ് ഹാൾ*\n`;
+            v2.forEach(ev => {
+                const badge = ev.status === 'ഇപ്പോൾ നടക്കുന്നു' ? ' 🔴 [LIVE]' : (ev.status === 'പൂർത്തിയായി' ? ' ✅' : '');
+                text += `${ev.sl}. ${ev.title} — *${ev.time}*${badge}\n`;
+            });
+
+            text += `\n_സെക്രട്ടറി, തിരൂർ ബ്ലോക്ക് പഞ്ചായത്ത് (ഫോൺ: 0494-2422696)_`;
+
+            const helper = document.getElementById('clipboard-helper');
+            helper.value = text;
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast('മുഴുവൻ ഷെഡ്യൂളും WhatsApp-ലേക്ക് ഷെയർ ചെയ്യാൻ കോപ്പി ചെയ്തു!');
+            } catch (err) {
+                showToast('കോപ്പി ചെയ്യുന്നതിൽ പിശക് സംഭവിച്ചു');
+            }
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
